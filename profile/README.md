@@ -12,6 +12,12 @@
   An open-source RISC-V processor core and a complete SoC ecosystem engineered with decades of commercial silicon experience.
 </p>
 
+<p align="center">
+  <a href="https://arvern-silicon.com"><strong>arvern-silicon.com</strong></a> ·
+  <a href="https://arvern-silicon.com/docs/soc/tang_start/">Get started</a> ·
+  <a href="https://github.com/Arvern-Silicon/arvern/discussions">Discussions</a>
+</p>
+
 ---
 
 ## What is aRVern?
@@ -27,9 +33,9 @@ The ecosystem is partitioned into five modular repositories:
 | Repository | Focus | Description |
 |------------|-------|-------------|
 | 🧠 **[arvern](https://github.com/Arvern-Silicon/arvern)** | **CPU Core** | A single-issue, in-order, 4-stage **RV32I[E]MBC** RISC-V processor. Features optional M/B/C extensions, S+U privilege modes, PMP with Smepmp, Smrnmi resumable NMI, double-trap handling, hardware counters, **RISC-V Debug 1.0** external debug with Sdtrig triggers, and dual AHB-Lite manager interfaces. Highly parameterized to let designers dial in their perfect sweet spot between silicon area, frequency, and IPC. |
-| 🧩 **[arvern-ips](https://github.com/Arvern-Silicon/arvern-ips)** | **IP Library** | Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, an AHB-to-APB bridge with **GPIO, I2S audio, SPI and a USB host** for HID devices, peripheral templates, a custom-CSR peripheral, and the debug transport modules (**JTAG, cJTAG, UART and I2C**) that connect a host to the core's Debug Module. |
-| 🖥️ **[arvern-belenos](https://github.com/Arvern-Silicon/arvern-belenos)** | **Graphics** | Belenos, a frame-buffer graphic controller with an optional 2D GPU: fills, copies, blending, textured and affine blits, lines and a hardware cursor, with built-in MIPI-DBI, MIPI-DPI and HDMI drivers, a C driver and an LVGL v9 driver. Five personas scale it from a display controller to a GPU for games. A 0.1.0 preview. |
-| 🔌 **[arvern-soc](https://github.com/Arvern-Silicon/arvern-soc)** | **Reference SoCs** | End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, a working FPGA system for the Terasic **DE0-Nano-SoC** with an LCD, and a small game console on the Sipeed **Tang Console 138K** (LCD or HDMI, USB, audio, microSD, games and LVGL), each with firmware, external debug and prebuilt bitstreams. |
+| 🧩 **[arvern-ips](https://github.com/Arvern-Silicon/arvern-ips)** | **IP Library** | Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, an AHB-to-APB bridge with **GPIO, I2C, UART, I2S audio, SPI and a USB host** for HID devices, an **SDR SDRAM controller** with **instruction and data caches** for the core, peripheral templates, a custom-CSR peripheral, and the debug transport modules (**JTAG, cJTAG, UART and I2C**) that connect a host to the core's Debug Module. |
+| 🖥️ **[arvern-belenos](https://github.com/Arvern-Silicon/arvern-belenos)** | **Graphics** | Belenos, a frame-buffer graphic controller with an optional 2D GPU: fills, copies, blending, textured and affine blits, lines and a hardware cursor, with built-in MIPI-DBI, MIPI-DPI and HDMI drivers, a C driver and an LVGL v9 driver. Five personas scale it from a display controller to a GPU for games. Stable since 1.0.0: registers, commands and driver interface frozen. |
+| 🔌 **[arvern-soc](https://github.com/Arvern-Silicon/arvern-soc)** | **Reference SoCs** | End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, a working FPGA system for the Terasic **DE0-Nano-SoC** with an LCD, and a small game console on the Sipeed **Tang Console 138K** that runs **Doom (Freedoom)** from 32 MB of SDRAM behind caches (LCD or HDMI, USB, audio, microSD, games and LVGL), each with firmware, external debug and prebuilt bitstreams. |
 | 🛠️ **[arvern-tools](https://github.com/Arvern-Silicon/arvern-tools)** | **Host Tools** | Python host-side debug tools for Windows, Linux and macOS: a firmware loader, a command-line debugger, a GDB server for GDB, CLion or VS Code, and a GUI. They drive the UART, I2C and JTAG debug links over ordinary USB adapters. |
 
 ## Where to start
@@ -48,8 +54,8 @@ The ecosystem is partitioned into five modular repositories:
 
 ## Latest releases
 
-What changed, and how to upgrade from the preview: the release notes of the [core](https://github.com/Arvern-Silicon/arvern/blob/main/CHANGELOG.md), [IPs](https://github.com/Arvern-Silicon/arvern-ips/blob/main/CHANGELOG.md), [SoC examples](https://github.com/Arvern-Silicon/arvern-soc/blob/main/CHANGELOG.md), [graphics](https://github.com/Arvern-Silicon/arvern-belenos/blob/main/CHANGELOG.md) and [tools](https://github.com/Arvern-Silicon/arvern-tools/blob/main/CHANGELOG.md).
+Core 1.1.0, IPs 1.2.0, Belenos 1.0.0, SoC examples 2.0.0 and tools 1.1.0. What changed, and how to upgrade: the release notes of the [core](https://github.com/Arvern-Silicon/arvern/blob/main/CHANGELOG.md), [IPs](https://github.com/Arvern-Silicon/arvern-ips/blob/main/CHANGELOG.md), [SoC examples](https://github.com/Arvern-Silicon/arvern-soc/blob/main/CHANGELOG.md), [graphics](https://github.com/Arvern-Silicon/arvern-belenos/blob/main/CHANGELOG.md) and [tools](https://github.com/Arvern-Silicon/arvern-tools/blob/main/CHANGELOG.md).
 
 ## License
 
-All repositories in the Arvern Silicon ecosystem are licensed under the **BSD 3-Clause** license.
+All repositories in the Arvern Silicon ecosystem are licensed under the **BSD 3-Clause** license. A few game ports in arvern-soc (Freedoom's engine, Flashback, Commander Keen 4, Wolfenstein 3D, Prince of Persia) are under the GNU GPL, as their READMEs state.
