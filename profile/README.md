@@ -18,6 +18,14 @@
   <a href="https://github.com/Arvern-Silicon/arvern/discussions">Discussions</a>
 </p>
 
+<p align="center">
+  <a href="https://arvern-silicon.com/demos/">
+    <img src="https://raw.githubusercontent.com/Arvern-Silicon/.github/main/profile/aRVern_showreel.gif"
+         alt="An aRVern SoC on a Sipeed Tang Console 138K running Freedoom, Commander Keen 4, Wolfenstein 3D, graphics demos and LVGL over HDMI"
+         width="640">
+  </a>
+</p>
+
 ---
 
 ## What is aRVern?
@@ -36,21 +44,25 @@ The ecosystem is partitioned into five modular repositories:
 | 🧩 **[arvern-ips](https://github.com/Arvern-Silicon/arvern-ips)** | **IP Library** | Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, an AHB-to-APB bridge with **GPIO, I2C, UART, I2S audio, SPI and a USB host** for HID devices, an **SDR SDRAM controller** with **instruction and data caches** for the core, peripheral templates, a custom-CSR peripheral, and the debug transport modules (**JTAG, cJTAG, UART and I2C**) that connect a host to the core's Debug Module. |
 | 🖥️ **[arvern-belenos](https://github.com/Arvern-Silicon/arvern-belenos)** | **Graphics** | Belenos, a frame-buffer graphic controller with an optional 2D GPU: fills, copies, blending, textured and affine blits, lines and a hardware cursor, with built-in MIPI-DBI, MIPI-DPI and HDMI drivers, a C driver and an LVGL v9 driver. Five personas scale it from a display controller to a GPU for games. Stable since 1.0.0: registers, commands and driver interface frozen. |
 | 🔌 **[arvern-soc](https://github.com/Arvern-Silicon/arvern-soc)** | **Reference SoCs** | End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, a working FPGA system for the Terasic **DE0-Nano-SoC** with an LCD, and a small game console on the Sipeed **Tang Console 138K** that runs **Doom (Freedoom)** from 32 MB of SDRAM behind caches (LCD or HDMI, USB, audio, microSD, games and LVGL), each with firmware, external debug and prebuilt bitstreams. |
-| 🛠️ **[arvern-tools](https://github.com/Arvern-Silicon/arvern-tools)** | **Host Tools** | Python host-side debug tools for Windows, Linux and macOS: a firmware loader, a command-line debugger, a GDB server for GDB, CLion or VS Code, and a GUI. They drive the UART, I2C and JTAG debug links over ordinary USB adapters. |
+| 🛠️ **[arvern-tools](https://github.com/Arvern-Silicon/arvern-tools)** | **Host Tools** | Python host-side debug tools for Windows, Linux and macOS: a firmware loader, a command-line debugger, a GDB server for GDB, CLion or VS Code, and a GUI. They drive the UART, I2C and JTAG debug links over ordinary USB adapters; cJTAG targets are debugged with a J-Link. |
 
 ## Where to start
 
+- **New here?** Start at [**arvern-silicon.com**](https://arvern-silicon.com): demos, a first-30-minutes guide for the Tang Console 138K, and the full documentation.
 - **Exploring the architecture?** Read the [**arvern**](https://github.com/Arvern-Silicon/arvern) core README for the ISA specs, CSR inventory, and performance configuration options.
 - **Building a custom system?** Grab the modular building blocks you need from [**arvern-ips**](https://github.com/Arvern-Silicon/arvern-ips).
 - **Need a display?** [**arvern-belenos**](https://github.com/Arvern-Silicon/arvern-belenos) drives LCDs and HDMI, with a GPU, a C driver and LVGL.
 - **Want to see it run?** Check out [**arvern-soc**](https://github.com/Arvern-Silicon/arvern-soc) for the DE0-Nano-SoC and Tang Console 138K FPGA systems and the ASIC synthesis example.
-- **Debugging firmware?** Connect to the core with OpenOCD or a J-Link, or with [**arvern-tools**](https://github.com/Arvern-Silicon/arvern-tools) over UART, I2C or JTAG.
+- **Debugging firmware?** Connect to the core with OpenOCD or a J-Link (including cJTAG), or with [**arvern-tools**](https://github.com/Arvern-Silicon/arvern-tools) over UART, I2C or JTAG.
 
 ## Verification
 
 - **100 % line, branch and toggle code coverage** of the core and of every IP with its own simulation flow (the shared primitives are exercised through the IPs that use them), with every exclusion argued in the repositories.
-- Passes the official **RISC-V Architectural Certification Tests** on every reference configuration of the core.
-- Directed regressions across timing variants and dozens of RTL configurations, with clean Verilator and VC Static lint.
+- Passes the official **RISC-V Architectural Certification Tests (ACT4)** on all four reference personas of the core: **620 tests, no waivers** ([result](https://arvern-silicon.com/docs/core/spec_compliance_notes/#architectural-certification-result-riscv-arch-test)).
+- **About 440 directed tests**, each run across up to **36 timing variants** (random wait states, stalls, interrupt injection), with the whole suite's base variant on **59 RTL configurations**.
+- **Clean Verilator and VC Static signoff lint** on all 59 configurations.
+
+Every number above is in the repositories, with the method behind it: [verification overview](https://arvern-silicon.com/verification/).
 
 ## Latest releases
 
